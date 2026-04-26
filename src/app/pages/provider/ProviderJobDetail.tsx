@@ -42,7 +42,7 @@ export const ProviderJobDetail: React.FC = () => {
         actions={<StatusBadge status={job.status} />}
       >
         <p className="text-sm text-muted-foreground">
-          Customer: {job.customerName} | Current amount: Rs. {job.amount}
+          Customer: {job.customerName} | Current amount: ₹{job.amount}
         </p>
         <p className="mt-2 rounded-lg bg-bg px-3 py-2 text-xs text-muted-foreground">
           Current stage: {getStatusLabel(job.status)}. {canRespond ? 'You can accept or decline this request.' : 'Response is locked for this stage.'}

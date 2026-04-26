@@ -36,15 +36,15 @@ export const ProviderEarnings: React.FC = () => {
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-bg p-4 text-sm">
             <p className="text-muted-foreground">Gross</p>
-            <p className="text-xl font-bold text-primary">Rs. {gross}</p>
+            <p className="text-xl font-bold text-primary">₹{gross}</p>
           </div>
           <div className="rounded-xl border border-border bg-bg p-4 text-sm">
             <p className="text-muted-foreground">Platform Fee</p>
-            <p className="text-xl font-bold text-primary">Rs. {platformFee}</p>
+            <p className="text-xl font-bold text-primary">₹{platformFee}</p>
           </div>
           <div className="rounded-xl border border-border bg-bg p-4 text-sm">
             <p className="text-muted-foreground">Net Payout</p>
-            <p className="text-xl font-bold text-success">Rs. {net}</p>
+            <p className="text-xl font-bold text-success">₹{net}</p>
           </div>
         </div>
       </SectionCard>

@@ -4,6 +4,7 @@ import { MVP_CITY, MVP_CITY_OPTIONS, MVP_CATEGORY_OPTIONS } from './mockData';
 export const JOIN_PROVIDER_FORM_SCHEMA: FormFieldSchema[] = [
   { name: 'fullName', label: 'Full Name', type: 'text', placeholder: 'Enter full name', required: true },
   { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '10-digit mobile number', required: true },
+  { name: 'email', label: 'Email Address', type: 'email', placeholder: 'you@company.com', required: true },
   {
     name: 'city',
     label: 'City',

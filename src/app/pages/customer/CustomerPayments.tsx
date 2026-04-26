@@ -50,13 +50,13 @@ export const CustomerPayments: React.FC = () => {
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Service Charges</span>
-            <span>Rs. {booking.amount}</span>
+            <span>₹{booking.amount}</span>
           </div>
           <div className="flex justify-between">
             <span>Payment Mode</span>
             <span>{booking.paymentMethod.toUpperCase()}</span>
           </div>
-          <div className="border-t border-border pt-2 text-base font-semibold text-primary">Total: Rs. {booking.amount}</div>
+          <div className="border-t border-border pt-2 text-base font-semibold text-primary">Total: ₹{booking.amount}</div>
         </div>
         {paymentState === 'paid' ? (
           <p className="mt-3 rounded-lg bg-success/15 px-3 py-2 text-sm text-success">Payment successful.</p>

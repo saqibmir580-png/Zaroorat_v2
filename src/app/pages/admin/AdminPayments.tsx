@@ -22,7 +22,7 @@ export const AdminPayments: React.FC = () => {
                 {payment.id} | {payment.bookingId}
               </p>
               <p className="text-muted-foreground">
-                Status: {payment.status} | Amount: Rs. {payment.amount} | {payment.method.toUpperCase()}
+                Status: {payment.status} | Amount: ₹{payment.amount} | {payment.method.toUpperCase()}
               </p>
             </article>
           ))}

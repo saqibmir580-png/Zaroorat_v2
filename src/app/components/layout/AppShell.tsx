@@ -20,7 +20,7 @@ export const PublicShell: React.FC<PublicShellProps> = () => {
 export const AuthShell: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col font-body text-text bg-bg selection:bg-accent/20 selection:text-primary">
-      <AppHeader role="public" variant="minimal" />
+      <AppHeader role="public" />
       <main className="flex-1 flex flex-col items-center justify-center w-full h-full p-4 sm:p-6 lg:p-8">
         <Outlet />
       </main>

@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link, useParams } from 'react-router';
-import { Star } from 'lucide-react';
+import { Star, ArrowRight, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { MOCK_CATEGORIES } from '../../../constants/mockData';
 import { ROUTES } from '../../../constants/routes';
 import { COMMON_LABELS, SCREEN_MESSAGES } from '../../../constants/messages';
-import { SectionCard } from '../../components/mvp/SectionCard';
 import { ScreenDataBoundary } from '../../components/mvp/ScreenDataBoundary';
 import { useScreenDataState } from '../../hooks/useScreenDataState';
 
@@ -48,21 +47,41 @@ export const ServiceCategory: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-6 px-4 py-8">
-      <div>
-        <p className="text-sm font-medium text-accent">Services / {selectedCategory.name}</p>
-        <h1 className="mt-2 text-3xl font-bold text-primary">{selectedCategory.name}</h1>
-        <p className="mt-2 max-w-3xl text-muted-foreground">{selectedCategory.description}</p>
-      </div>
+    <div className="min-h-screen bg-bg">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-40 overflow-hidden bg-primary">
+        <img 
+          src={selectedCategory.image} 
+          alt={selectedCategory.name} 
+          className="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent" />
+        <div className="relative z-10 max-w-[1600px] mx-auto w-full px-6 md:px-16">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2 text-sm font-bold tracking-widest text-[#b8f05a] uppercase mb-4">
+              <Link to={ROUTES.SERVICES} className="hover:text-white transition-colors">Services</Link>
+              <ChevronRight size={16} />
+              <span>{selectedCategory.name}</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-[1.1]">
+              {selectedCategory.name}
+            </h1>
+            <p className="text-white/70 text-xl leading-relaxed mb-10">
+              {selectedCategory.description}
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <SectionCard title="Filter Services" description="Refine options by package, price, rating, and availability.">
-        <div className="grid gap-4 md:grid-cols-4">
+      {/* Floating Filter Bar */}
+      <div className="max-w-[1600px] mx-auto px-6 md:px-16 -mt-10 relative z-20 mb-16">
+        <div className="bg-surface rounded-3xl p-4 shadow-xl border border-border flex flex-col md:flex-row gap-4">
           <select
             value={serviceFilter}
             onChange={(event) => setServiceFilter(event.target.value)}
-            className="rounded-lg border border-border bg-bg px-3 py-2.5 text-sm text-text"
+            className="flex-1 cursor-pointer appearance-none border-none bg-bg rounded-2xl px-5 py-4 text-lg font-medium text-primary outline-none focus:ring-2 focus:ring-[#b8f05a] transition-all"
           >
-            <option value="all">All Services</option>
+            <option value="all">All {selectedCategory.name} Services</option>
             {selectedCategory.services.map((service) => (
               <option key={service.id} value={service.id}>
                 {service.name}
@@ -73,32 +92,32 @@ export const ServiceCategory: React.FC = () => {
           <select
             value={priceFilter}
             onChange={(event) => setPriceFilter(event.target.value)}
-            className="rounded-lg border border-border bg-bg px-3 py-2.5 text-sm text-text"
+            className="md:w-[200px] cursor-pointer appearance-none border-none bg-bg rounded-2xl px-5 py-4 text-lg font-medium text-primary outline-none focus:ring-2 focus:ring-[#b8f05a] transition-all"
           >
             <option value="all">All Prices</option>
-            <option value="low">Under Rs. 300</option>
-            <option value="mid">Rs. 300 - Rs. 800</option>
-            <option value="high">Above Rs. 800</option>
+            <option value="low">Under ₹300</option>
+            <option value="mid">₹300 - ₹800</option>
+            <option value="high">Above ₹800</option>
           </select>
 
           <select
             value={ratingFilter}
             onChange={(event) => setRatingFilter(event.target.value)}
-            className="rounded-lg border border-border bg-bg px-3 py-2.5 text-sm text-text"
+            className="md:w-[200px] cursor-pointer appearance-none border-none bg-bg rounded-2xl px-5 py-4 text-lg font-medium text-primary outline-none focus:ring-2 focus:ring-[#b8f05a] transition-all"
           >
             <option value="all">All Ratings</option>
-            <option value="4.5">4.5 and above</option>
-            <option value="4.8">4.8 and above</option>
+            <option value="4.5">4.5 & up</option>
+            <option value="4.8">4.8 & up</option>
           </select>
 
-          <div className="flex rounded-lg border border-border bg-bg p-1">
+          <div className="flex rounded-2xl bg-bg p-1.5 w-full md:w-auto">
             {(['all', 'instant', 'scheduled'] as const).map((value) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => setAvailability(value)}
-                className={`flex-1 rounded-md px-3 py-2 text-sm font-medium capitalize transition-colors ${
-                  availability === value ? 'bg-primary text-surface' : 'text-muted-foreground'
+                className={`flex-1 md:w-[120px] rounded-xl px-4 py-2.5 text-sm font-bold capitalize transition-colors ${
+                  availability === value ? 'bg-primary text-surface shadow-md' : 'text-muted-foreground hover:text-primary'
                 }`}
               >
                 {value}
@@ -106,7 +125,7 @@ export const ServiceCategory: React.FC = () => {
             ))}
           </div>
         </div>
-      </SectionCard>
+      </div>
 
       <ScreenDataBoundary
         isLoading={isLoading}
@@ -116,38 +135,54 @@ export const ServiceCategory: React.FC = () => {
         emptyTitle={SCREEN_MESSAGES.serviceCategory.emptyTitle}
         emptyDescription={SCREEN_MESSAGES.serviceCategory.emptyDescription}
       >
-        <section className="grid gap-4 md:grid-cols-2">
-          {filteredServices.map((service) => (
-            <SectionCard
-              key={service.id}
-              title={service.name}
-              description={`${service.time} service window`}
-              actions={
-                <span className="inline-flex items-center rounded-full bg-warning/10 px-2.5 py-1 text-xs font-semibold text-warning">
-                  <Star size={12} className="mr-1 fill-warning" />
-                  {service.rating}
-                </span>
-              }
-            >
-              <p className="text-sm text-muted-foreground">
-                Transparent pricing and standardized checklist driven execution by verified professionals.
-              </p>
-              <div className="mt-4 flex items-center justify-between">
-                <p className="text-xl font-bold text-primary">Rs. {service.price}</p>
-                <Link
-                  to={ROUTES.AUTH_LOGIN}
-                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface transition-colors hover:bg-accent/90"
-                >
-                  Book Service
-                </Link>
+        <div className="max-w-[1600px] mx-auto px-6 md:px-16 pb-20">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {filteredServices.map((service) => (
+              <div
+                key={service.id}
+                className="group flex flex-col justify-between rounded-[32px] bg-surface p-8 border border-border shadow-md hover:shadow-2xl transition-all duration-300 hover:border-[#b8f05a]/50 relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#b8f05a]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-[#b8f05a]/10 transition-colors" />
+                
+                <div>
+                  <div className="flex items-start justify-between mb-4">
+                    <h3 className="text-2xl font-extrabold text-primary leading-tight pr-4">{service.name}</h3>
+                    <div className="flex items-center bg-[#b8f05a]/20 px-3 py-1.5 rounded-full shrink-0">
+                      <Star size={14} className="mr-1.5 fill-[#1a2e05] text-[#1a2e05]" />
+                      <span className="font-bold text-sm text-[#1a2e05]">{service.rating}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    Transparent pricing and standardized checklist-driven execution by verified professionals.
+                  </p>
+
+                  <div className="flex items-center gap-3 text-sm font-bold text-primary/70 mb-8 bg-bg w-fit px-4 py-2 rounded-xl">
+                    <CheckCircle2 size={16} className="text-[#b8f05a]" />
+                    {service.time} service window
+                  </div>
+                </div>
+
+                <div className="mt-auto border-t border-border pt-6 flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">Starting at</span>
+                    <span className="text-3xl font-extrabold text-primary">₹{service.price}</span>
+                  </div>
+                  <Link
+                    to={ROUTES.AUTH_LOGIN}
+                    className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#b8f05a] text-[#1a2e05] hover:bg-[#c9f57d] transition-all hover:scale-105 shadow-lg shadow-[#b8f05a]/20 group-hover:rotate-[-10deg]"
+                  >
+                    <ArrowRight size={24} />
+                  </Link>
+                </div>
               </div>
-            </SectionCard>
-          ))}
-        </section>
+            ))}
+          </div>
+        </div>
       </ScreenDataBoundary>
 
       {!isLoading && !errorMessage && !filteredServices.length ? (
-        <div className="-mt-4">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-16 pb-20 flex justify-center">
           <button
             type="button"
             onClick={() => {
@@ -156,7 +191,7 @@ export const ServiceCategory: React.FC = () => {
               setRatingFilter('all');
               setAvailability('all');
             }}
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-primary"
+            className="rounded-xl border border-border px-8 py-4 text-sm font-bold text-primary hover:bg-surface shadow-sm transition-all"
           >
             {COMMON_LABELS.resetFilters}
           </button>

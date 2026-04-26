@@ -77,21 +77,21 @@ export const CustomerCheckout: React.FC = () => {
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Service Total</span>
-            <span>Rs. {subtotal}</span>
+            <span>₹{subtotal}</span>
           </div>
           <div className="flex justify-between">
             <span>Platform Fee</span>
-            <span>Rs. {fee}</span>
+            <span>₹{fee}</span>
           </div>
           <div className="flex justify-between">
             <span>Discount</span>
-            <span>- Rs. {discount}</span>
+            <span>- ₹{discount}</span>
           </div>
           <div className="flex justify-between">
             <span>Taxes</span>
-            <span>Rs. {tax}</span>
+            <span>₹{tax}</span>
           </div>
-          <div className="border-t border-border pt-3 text-base font-semibold text-primary">Total: Rs. {total}</div>
+          <div className="border-t border-border pt-3 text-base font-semibold text-primary">Total: ₹{total}</div>
         </div>
       </SectionCard>
     </div>

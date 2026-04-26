@@ -81,7 +81,7 @@ export const CustomerServiceDetail: React.FC = () => {
                     />
                     {addon.label}
                   </span>
-                  <span className="font-medium text-primary">Rs. {addon.price}</span>
+                  <span className="font-medium text-primary">₹{addon.price}</span>
                 </label>
               ))}
             </div>
@@ -115,14 +115,14 @@ export const CustomerServiceDetail: React.FC = () => {
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
             <span>Base x {quantity}</span>
-            <span>Rs. {service.price * quantity}</span>
+            <span>₹{service.price * quantity}</span>
           </div>
           <div className="flex items-center justify-between">
             <span>Add-ons</span>
-            <span>Rs. {addOnTotal}</span>
+            <span>₹{addOnTotal}</span>
           </div>
           <div className="mt-3 border-t border-border pt-3 text-base font-semibold text-primary">
-            Total: Rs. {total}
+            Total: ₹{total}
           </div>
         </div>
         <button

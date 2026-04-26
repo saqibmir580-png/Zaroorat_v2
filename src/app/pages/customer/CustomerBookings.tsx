@@ -70,7 +70,7 @@ export const CustomerBookings: React.FC = () => {
               actions={<StatusBadge status={booking.status} />}
             >
               <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                <p className="text-muted-foreground">Amount: Rs. {booking.amount}</p>
+                <p className="text-muted-foreground">Amount: ₹{booking.amount}</p>
                 <Link to={`/customer/bookings/${booking.id}`} className="rounded-lg border border-border px-3 py-1.5 text-primary">
                   View Details
                 </Link>

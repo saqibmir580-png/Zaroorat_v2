@@ -34,23 +34,24 @@ export const Home: React.FC = () => {
               Every expert is certified, vetted, and ready to help with your home needs.
             </p>
 
-            <div className="bg-white/10 backdrop-blur-sm rounded-full border border-white/25 flex items-center w-full max-w-lg">
-              <div className="flex-[1.5] flex items-center px-5 py-3 border-r border-white/20">
+            <div className="bg-white/10 backdrop-blur-sm rounded-3xl sm:rounded-full border border-white/25 flex flex-col sm:flex-row sm:items-center w-full max-w-lg">
+              <div className="flex-[1.5] flex items-center px-5 py-4 sm:py-3 border-b sm:border-b-0 sm:border-r border-white/20">
                 <input
                   type="text"
-                  placeholder="How Can help?"
-                  className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/70 font-medium text-sm"
+                  placeholder="What service do you need?"
+                  className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/60 font-medium text-sm"
                 />
               </div>
-              <div className="flex-1 flex items-center px-5 py-3 relative">
-                <MapPin className="text-white/60 mr-2 shrink-0" size={15} />
+              <div className="flex-[1.2] flex items-center px-5 sm:px-6 py-4 sm:py-3 relative">
+                <MapPin className="text-white/50 mr-2 shrink-0" size={16} />
                 <input
                   type="text"
-                  placeholder="Zip code"
-                  className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/70 font-medium text-sm"
+                  defaultValue="Srinagar, Kashmir"
+                  placeholder="Enter your location"
+                  className="bg-transparent border-none outline-none w-full text-white placeholder:text-white/60 font-medium text-sm pr-12"
                 />
-                <div className="absolute right-1.5 top-1/2 -translate-y-1/2">
-                  <button className="bg-accent text-accent-foreground p-2.5 rounded-full hover:brightness-110 transition-all flex items-center justify-center shadow-md">
+                <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                  <button className="bg-accent text-accent-foreground p-2 sm:p-2.5 rounded-full hover:brightness-110 transition-all flex items-center justify-center shadow-md">
                     <Search size={18} />
                   </button>
                 </div>
@@ -118,17 +119,17 @@ export const Home: React.FC = () => {
         <h2 className="text-3xl font-bold text-primary mb-10">Popular home projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {[
-            { title: 'Drywall & Insulation', price: '$250', rating: '4.8', image: '/drywall.png' },
-            { title: 'Flooring & Hardwood', price: '$250', rating: '4.8', image: '/flooring.png', active: true },
-            { title: 'Handyperson for small project', price: '$250', rating: '4.8', image: '/handyperson.png' },
+            { title: 'Drywall & Insulation', price: '₹250', rating: '4.8', image: '/drywall.png' },
+            { title: 'Flooring & Hardwood', price: '₹250', rating: '4.8', image: '/flooring.png', active: true },
+            { title: 'Handyperson for small project', price: '₹250', rating: '4.8', image: '/handyperson.png' },
           ].map((project, i) => (
             <div key={i} className="flex flex-col group">
               <div className="aspect-[1.5/1] rounded-3xl overflow-hidden mb-5 shadow-md">
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-bold text-primary">{project.title}</h3>
-                <div className="flex items-center gap-1">
+              <div className="flex items-start justify-between mb-2 gap-4">
+                <h3 className="text-lg font-bold text-primary leading-tight">{project.title}</h3>
+                <div className="flex items-center gap-1 shrink-0 mt-0.5">
                   <Star className="text-yellow-400 fill-yellow-400" size={14} />
                   <span className="text-sm font-bold text-primary">{project.rating}</span>
                 </div>
@@ -149,17 +150,17 @@ export const Home: React.FC = () => {
         <h2 className="text-3xl font-bold text-primary mb-10">Keep your home in tip-top shape</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {[
-            { title: 'Fixtures & Pipes Repair/ Replace', price: '$250', rating: '4.8', image: '/plumbing.png' },
-            { title: 'Roof Installation & Repair', price: '$250', rating: '4.8', image: '/roof.png', active: true },
-            { title: 'Bathroom Remodel', price: '$250', rating: '4.8', image: '/bathroom.png' },
+            { title: 'Fixtures & Pipes Repair/ Replace', price: '₹250', rating: '4.8', image: '/plumbing.png' },
+            { title: 'Roof Installation & Repair', price: '₹250', rating: '4.8', image: '/roof.png', active: true },
+            { title: 'Bathroom Remodel', price: '₹250', rating: '4.8', image: '/bathroom.png' },
           ].map((project, i) => (
             <div key={i} className="flex flex-col group">
               <div className="aspect-[1.5/1] rounded-3xl overflow-hidden mb-5 shadow-md">
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-bold text-primary">{project.title}</h3>
-                <div className="flex items-center gap-1">
+              <div className="flex items-start justify-between mb-2 gap-4">
+                <h3 className="text-lg font-bold text-primary leading-tight">{project.title}</h3>
+                <div className="flex items-center gap-1 shrink-0 mt-0.5">
                   <Star className="text-yellow-400 fill-yellow-400" size={14} />
                   <span className="text-sm font-bold text-primary">{project.rating}</span>
                 </div>
@@ -211,14 +212,14 @@ export const Home: React.FC = () => {
         <h2 className="text-3xl font-bold text-primary mb-12 text-center">Popular cost guides</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
-            { title: 'Kitchen Remodel Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <Search size={24} /> },
-            { title: 'Cost to Build a House', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <HomeIcon size={24} /> },
-            { title: 'Roof Replacement Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <Shield size={24} /> },
-            { title: 'Water Heater Replacement', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <Clock size={24} /> },
-            { title: 'Bathroom Remodel Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <Star size={24} /> },
-            { title: 'Solar Panel Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <Search size={24} /> },
-            { title: 'Flooring Remodel Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <MapPin size={24} /> },
-            { title: 'Bedroom Remodel Cost', desc: 'The average U.S. homeowner spends $26,128 on a kitchen remodel', icon: <User size={24} /> },
+            { title: 'Kitchen Remodel Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <Search size={24} /> },
+            { title: 'Cost to Build a House', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <HomeIcon size={24} /> },
+            { title: 'Roof Replacement Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <Shield size={24} /> },
+            { title: 'Water Heater Replacement', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <Clock size={24} /> },
+            { title: 'Bathroom Remodel Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <Star size={24} /> },
+            { title: 'Solar Panel Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <Search size={24} /> },
+            { title: 'Flooring Remodel Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <MapPin size={24} /> },
+            { title: 'Bedroom Remodel Cost', desc: 'The average homeowner spends ₹26,128 on a kitchen remodel', icon: <User size={24} /> },
           ].map((guide, i) => (
             <div key={i} className="p-8 bg-[#f9fafb] rounded-[32px] border border-border/50 flex flex-col items-center text-center group hover:bg-surface hover:shadow-xl transition-all duration-300">
               <div className="w-14 h-14 bg-surface rounded-2xl flex items-center justify-center mb-6 shadow-sm text-primary group-hover:bg-accent transition-colors">
@@ -270,10 +271,10 @@ export const Home: React.FC = () => {
         <h2 className="text-3xl font-bold text-primary mb-12 text-center">Popular remodelling projects</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { title: 'Bathroom Remodel', price: '$290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_bath.png' },
-            { title: 'Kitchen Remodel', price: '$290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_kitchen.png' },
-            { title: 'New Decks & Porches', price: '$290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_living.png' },
-            { title: 'Solar Panel Remodel', price: '$290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_solar.png' },
+            { title: 'Bathroom Remodel', price: '₹290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_bath.png' },
+            { title: 'Kitchen Remodel', price: '₹290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_kitchen.png' },
+            { title: 'New Decks & Porches', price: '₹290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_living.png' },
+            { title: 'Solar Panel Remodel', price: '₹290', date: '21 August - 01 September', duration: '30 Days', image: '/remodel_solar.png' },
           ].map((item, i) => (
             <div key={i} className="relative aspect-[3/4] rounded-[32px] overflow-hidden group shadow-lg">
               <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />

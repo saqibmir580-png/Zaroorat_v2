@@ -35,7 +35,7 @@ export const ProviderDashboard: React.FC = () => {
         </SectionCard>
         <SectionCard title="Today's Earnings">
           <p className="text-2xl font-bold text-primary">
-            Rs. {state.bookings.filter((booking) => booking.status === 'completed').reduce((sum, booking) => sum + booking.amount, 0)}
+            ₹{state.bookings.filter((booking) => booking.status === 'completed').reduce((sum, booking) => sum + booking.amount, 0)}
           </p>
         </SectionCard>
       </div>

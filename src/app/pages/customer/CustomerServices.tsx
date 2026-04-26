@@ -90,7 +90,7 @@ export const CustomerServices: React.FC = () => {
                 Rating: {service.rating.toFixed(1)} | Instant: {instantOnly ? 'Yes' : 'Mixed'}
               </p>
               <div className="mt-4 flex items-center justify-between">
-                <p className="text-lg font-bold text-primary">Rs. {service.price}</p>
+                <p className="text-lg font-bold text-primary">₹{service.price}</p>
                 <Link
                   to={`/customer/service/${service.id}`}
                   className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface"

@@ -45,7 +45,7 @@ export const CustomerBookingDetail: React.FC = () => {
         <div className="space-y-4 text-sm">
           <p className="text-muted-foreground">Provider: {booking.providerName}</p>
           <p className="text-muted-foreground">Contact person: {booking.contactPerson}</p>
-          <p className="text-muted-foreground">Amount: Rs. {booking.amount}</p>
+          <p className="text-muted-foreground">Amount: ₹{booking.amount}</p>
           <p className="rounded-lg bg-bg px-3 py-2 text-xs text-muted-foreground">{guidance}</p>
           {booking.notes ? <p className="text-muted-foreground">Notes: {booking.notes}</p> : null}
           <div className="grid gap-2 sm:grid-cols-2">
@@ -127,7 +127,7 @@ export const CustomerBookingDetail: React.FC = () => {
       <SectionCard title="Live Timeline">
         <StatusTimeline currentStatus={booking.status} />
         <div className="mt-5 rounded-lg border border-border bg-bg p-3 text-sm text-muted-foreground">
-          Invoice Summary: Total Rs. {booking.amount}, payment status: {booking.paymentStatus}.
+          Invoice Summary: Total ₹{booking.amount}, payment status: {booking.paymentStatus}.
         </div>
       </SectionCard>
     </div>

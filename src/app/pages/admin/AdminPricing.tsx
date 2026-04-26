@@ -18,7 +18,7 @@ export const AdminPricing: React.FC = () => {
         <div className="mb-4 space-y-2 text-sm text-muted-foreground">
           {state.pricingRules.map((rule) => (
             <p key={rule.category}>
-              {rule.category}: base Rs. {rule.basePrice}, multiplier {rule.cityMultiplier}, surge {rule.surgeEnabled ? 'on' : 'off'}
+              {rule.category}: base ₹{rule.basePrice}, multiplier {rule.cityMultiplier}, surge {rule.surgeEnabled ? 'on' : 'off'}
             </p>
           ))}
         </div>

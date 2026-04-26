@@ -49,7 +49,7 @@ export const CustomerCart: React.FC = () => {
             <div className="mt-3 space-y-1 text-xs text-muted-foreground">
               {cart.addOns.map((addon) => (
                 <p key={addon.id}>
-                  + {addon.label} (Rs. {addon.price})
+                  + {addon.label} (₹{addon.price})
                 </p>
               ))}
             </div>
@@ -82,13 +82,13 @@ export const CustomerCart: React.FC = () => {
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Subtotal</span>
-            <span>Rs. {subtotal}</span>
+            <span>₹{subtotal}</span>
           </div>
           <div className="flex justify-between">
             <span>Discount</span>
-            <span>- Rs. {discount}</span>
+            <span>- ₹{discount}</span>
           </div>
-          <div className="border-t border-border pt-2 text-base font-semibold text-primary">Total: Rs. {total}</div>
+          <div className="border-t border-border pt-2 text-base font-semibold text-primary">Total: ₹{total}</div>
         </div>
         <button
           type="button"

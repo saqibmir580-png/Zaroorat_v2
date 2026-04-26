@@ -5,6 +5,7 @@ import { COMMON_LABELS, COMMON_MESSAGES } from '../../../constants/messages';
 interface SchemaFormProps {
   fields: FormFieldSchema[];
   submitLabel?: string;
+  submitClassName?: string;
   onSubmit?: (values: FormValues) => void;
   className?: string;
 }
@@ -22,6 +23,7 @@ const toInitialValue = (field: FormFieldSchema): string | number | boolean => {
 export const SchemaForm: React.FC<SchemaFormProps> = ({
   fields,
   submitLabel = COMMON_LABELS.submit,
+  submitClassName = 'inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-primary/90',
   onSubmit,
   className = '',
 }) => {
@@ -151,7 +153,7 @@ export const SchemaForm: React.FC<SchemaFormProps> = ({
       <div className="pt-2">
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-primary/90"
+          className={submitClassName}
         >
           {submitLabel}
         </button>
