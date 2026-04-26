@@ -1,36 +1,43 @@
 export const MOCK_CATEGORIES = [
   {
     id: 'c1',
-    name: 'Electrician',
-    slug: 'electrician',
-    image: 'https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbGVjdHJpY2lhbiUyMHdvcmtpbmclMjBob21lfGVufDF8fHx8MTc3Njk2ODU3Nnww&ixlib=rb-4.1.0&q=80&w=1080',
-    description: 'Expert electrical repairs and installations',
-    services: [
-      { id: 's1', name: 'Fan Repair', price: 299, time: '45 mins', rating: 4.8 },
-      { id: 's2', name: 'Switchboard Installation', price: 199, time: '30 mins', rating: 4.9 },
-    ]
+    name: 'Cleaning & maid service',
+    slug: 'cleaning',
+    image: '/cleaning.png',
+    description: 'Professional cleaning for your home',
+    rating: 4.8,
+    reviews: '14,600',
+    services: [{ id: 's1', name: 'General Cleaning', price: 499, time: '2 hrs', rating: 4.8 }]
   },
   {
     id: 'c2',
-    name: 'Plumber',
-    slug: 'plumber',
-    image: 'https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwbHVtYmVyJTIwcmVwYWlyaW5nJTIwcGlwZXxlbnwxfHx8fDE3NzY5Njg1ODN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    description: 'Reliable plumbing solutions and fixes',
-    services: [
-      { id: 's3', name: 'Tap Repair', price: 149, time: '30 mins', rating: 4.7 },
-      { id: 's4', name: 'Pipe Leakage Fix', price: 399, time: '1 hr', rating: 4.8 },
-    ]
+    name: 'Pest control',
+    slug: 'pest-control',
+    image: '/pest.png',
+    description: 'Effective pest management solutions',
+    rating: 4.8,
+    reviews: '14,600',
+    services: [{ id: 's2', name: 'Full Home Pest Control', price: 1299, time: '3 hrs', rating: 4.9 }]
   },
   {
     id: 'c3',
-    name: 'AC Service & Repair',
-    slug: 'ac-service',
-    image: 'https://images.unsplash.com/photo-1661745797171-ac2861891e12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYyUyMHNlcnZpY2UlMjByZXBhaXIlMjB0ZWNobmljaWFufGVufDF8fHx8MTc3Njk2ODU4OXww&ixlib=rb-4.1.0&q=80&w=1080',
-    description: 'Keep your AC running efficiently',
-    services: [
-      { id: 's5', name: 'AC Deep Clean', price: 799, time: '1.5 hrs', rating: 4.9 },
-      { id: 's6', name: 'Gas Refill', price: 1499, time: '1 hr', rating: 4.6 },
-    ]
+    name: 'Everything moving',
+    slug: 'moving',
+    image: '/moving.png',
+    description: 'Safe and efficient moving services',
+    rating: 4.8,
+    reviews: '14,600',
+    services: [{ id: 's3', name: 'Home Shift', price: 4999, time: '6 hrs', rating: 4.7 }]
+  },
+  {
+    id: 'c4',
+    name: 'Handyman',
+    slug: 'handyman',
+    image: '/handyman.png',
+    description: 'Reliable repairs and maintenance',
+    rating: 4.8,
+    reviews: '14,600',
+    services: [{ id: 's4', name: 'Hourly Repair', price: 250, time: '1 hr', rating: 4.8 }]
   }
 ];
 

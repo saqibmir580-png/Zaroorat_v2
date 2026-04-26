@@ -1,6 +1,6 @@
 export const APP_COPY = {
   appName: 'Zaroorat',
-  tagline: 'Trusted home services, delivered fast.',
+  tagline: 'Find Home Service Experts Near You',
 };
 
 export const COMMON_LABELS = {

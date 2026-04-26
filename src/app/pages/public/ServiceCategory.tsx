@@ -19,7 +19,7 @@ export const ServiceCategory: React.FC = () => {
 
   if (!selectedCategory) {
     return (
-      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-20">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 items-center justify-center px-4 py-20">
         <SectionCard title="Category Not Found" description="The requested service category does not exist.">
           <Link
             to={ROUTES.SERVICES}
@@ -48,7 +48,7 @@ export const ServiceCategory: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-6 px-4 py-8">
       <div>
         <p className="text-sm font-medium text-accent">Services / {selectedCategory.name}</p>
         <h1 className="mt-2 text-3xl font-bold text-primary">{selectedCategory.name}</h1>

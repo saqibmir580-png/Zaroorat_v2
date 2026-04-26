@@ -13,7 +13,7 @@ export const CustomerHome: React.FC = () => {
   return (
     <div className="flex-1 w-full flex flex-col space-y-12">
       {/* Header / Search Area */}
-      <section className="bg-primary -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 relative overflow-hidden rounded-b-[2rem] shadow-md">
+      <section className="bg-primary -mx-4 sm:-mx-6 lg:-mx-8 px-4 py-10 relative overflow-hidden rounded-b-[2rem] shadow-md">
         <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent/30 z-0" />
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
           <h1 className="text-3xl font-bold text-surface mb-6 font-heading">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X, User } from 'lucide-react';
+import { Menu, X, User, Infinity, ChevronDown } from 'lucide-react';
 import { NAVIGATION } from '../../../constants/navigation';
 import { ROUTES } from '../../../constants/routes';
 import { APP_COPY } from '../../../constants/messages';
@@ -22,30 +22,30 @@ export const AppHeader: React.FC<HeaderProps> = ({ variant = 'default', role = '
   const isMinimal = variant === 'minimal';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-surface border-b border-border h-16 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full px-4 pt-6">
+      <div className="max-w-[1600px] mx-auto h-20 bg-transparent flex items-center justify-between px-6">
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-surface font-bold font-heading group-hover:bg-accent transition-colors">
-              Z
-            </div>
-            <span className="font-heading font-bold text-xl text-primary tracking-tight">{APP_COPY.appName}</span>
+            <Infinity className="text-white group-hover:text-accent transition-colors" size={32} />
+            <span className="font-heading font-bold text-2xl text-white tracking-tight">{APP_COPY.appName}</span>
           </Link>
         </div>
 
         {/* Desktop Nav */}
         {!isMinimal && (
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
-                  location.pathname === link.href ? 'text-accent' : 'text-muted-foreground'
-                }`}
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-1 ${location.pathname === link.href && link.label === 'Home'
+                  ? 'bg-white/20 text-white shadow-sm'
+                  : 'text-white/90 hover:text-white hover:bg-white/5'
+                  }`}
               >
                 {link.label}
+                {link.label !== 'Home' && <ChevronDown size={14} className="opacity-60" />}
               </Link>
             ))}
           </nav>
@@ -53,25 +53,25 @@ export const AppHeader: React.FC<HeaderProps> = ({ variant = 'default', role = '
 
         {/* Actions */}
         {!isMinimal && (
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-8">
             {role === 'public' ? (
               <>
                 <Link
                   to={ROUTES.AUTH_LOGIN}
-                  className="text-sm font-medium text-primary hover:text-accent transition-colors"
+                  className="text-sm font-bold text-white hover:text-accent transition-colors"
                 >
-                  Log in
+                  Sign in
                 </Link>
                 <Link
-                  to={ROUTES.AUTH_LOGIN}
-                  className="bg-primary text-surface px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
+                  to={ROUTES.PROVIDERS}
+                  className="bg-accent text-accent-foreground px-8 py-3.5 rounded-full text-sm font-bold hover:scale-105 transition-all shadow-xl"
                 >
-                  Sign up
+                  Join Our Pro Network
                 </Link>
               </>
             ) : (
-              <Link to={role === 'customer' ? ROUTES.CUSTOMER_PROFILE : role === 'provider' ? ROUTES.PROVIDER_PROFILE : ROUTES.ADMIN_DASHBOARD} className="p-2 rounded-full hover:bg-bg transition-colors text-muted-foreground">
-                <User size={20} />
+              <Link to={role === 'customer' ? ROUTES.CUSTOMER_PROFILE : role === 'provider' ? ROUTES.PROVIDER_PROFILE : ROUTES.ADMIN_DASHBOARD} className="p-2.5 rounded-full hover:bg-white/10 transition-colors text-white">
+                <User size={24} />
               </Link>
             )}
           </div>
@@ -80,7 +80,7 @@ export const AppHeader: React.FC<HeaderProps> = ({ variant = 'default', role = '
         {/* Mobile menu button */}
         {!isMinimal && (
           <button
-            className="md:hidden p-2 rounded-md text-muted-foreground hover:bg-bg hover:text-primary transition-colors"
+            className="lg:hidden p-2 rounded-full text-muted-foreground hover:bg-muted hover:text-primary transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -90,31 +90,31 @@ export const AppHeader: React.FC<HeaderProps> = ({ variant = 'default', role = '
 
       {/* Mobile Nav */}
       {!isMinimal && isMobileMenuOpen && (
-        <div className="md:hidden bg-surface border-b border-border">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="lg:hidden mt-2 bg-surface rounded-2xl border border-border shadow-xl p-4 overflow-hidden animate-in fade-in slide-in-from-top-2">
+          <div className="space-y-1">
             {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className="block px-3 py-2 rounded-md text-base font-medium text-text hover:text-accent hover:bg-bg"
+                className="block px-4 py-3 rounded-xl text-base font-medium text-text hover:text-primary hover:bg-muted"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
             {role === 'public' && (
-              <div className="pt-4 flex flex-col gap-2 px-3">
+              <div className="pt-4 flex flex-col gap-2">
                 <Link
                   to={ROUTES.AUTH_LOGIN}
-                  className="w-full text-center px-4 py-2 border border-border rounded-md text-primary font-medium"
+                  className="w-full text-center px-4 py-3 border border-border rounded-xl text-primary font-medium"
                 >
-                  Log in
+                  Sign in
                 </Link>
                 <Link
-                  to={ROUTES.AUTH_LOGIN}
-                  className="w-full text-center px-4 py-2 bg-primary text-surface rounded-md font-medium"
+                  to={ROUTES.PROVIDERS}
+                  className="w-full text-center px-4 py-3 bg-accent text-accent-foreground rounded-xl font-bold shadow-sm"
                 >
-                  Sign up
+                  Join Our Pro Network
                 </Link>
               </div>
             )}

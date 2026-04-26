@@ -18,7 +18,7 @@ export const Services: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-1 flex-col px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-1 flex-col px-4 py-10">
       <div className="mb-10">
         <h1 className="mb-4 text-3xl font-bold text-primary">All Services</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">

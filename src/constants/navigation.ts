@@ -1,8 +1,10 @@
 export const NAVIGATION = {
   PUBLIC_LINKS: [
-    { label: 'Services', href: '/services' },
-    { label: 'Join as Provider', href: '/providers' },
-    { label: 'For Business', href: '/business' },
+    { label: 'Home', href: '/' },
+    { label: 'Interior', href: '/services?category=interior' },
+    { label: 'Exterior', href: '/services?category=exterior' },
+    { label: 'Lawn & Garden', href: '/services?category=lawn-garden' },
+    { label: 'More', href: '/services' },
   ],
   CUSTOMER_LINKS: [
     { label: 'Home', href: '/customer/home' },
